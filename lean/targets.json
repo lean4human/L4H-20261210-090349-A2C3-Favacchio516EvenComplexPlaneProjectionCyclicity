@@ -24,6 +24,30 @@
           "value": "循环性刻画了复数域上偶维斜交平面的中心投影所能生成的有限群类型。该群非平凡时，循环性为 §5.5 中采用一般轨道的构造提供了群论条件。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is allowed. The empty family has no base. In one-plane and two-plane configurations a base has the trivial group, since edges require three distinct indices. In larger configurations an edge induces conjugation between base groups.",
+        "correspondence": {
+          "conclusion": "The group of projective permutations obtained from closed words at the chosen base is cyclic under the given finiteness hypothesis.",
+          "correspondence": "Projectivizing each submodule recovers the written planes. Pairwise complementarity makes the linear difference-in-center condition equivalent to the unique projective intersection. Closed maps already form a subgroup, yielding exactly the specified group.",
+          "definitions": "The projection sends a point to the unique intersection of its join with the center and the target plane. The group consists of the maps of closed words of such projections on a chosen member.",
+          "hypotheses": "The field is ℂ, n is even and at least two, the index type is finite, and each rank-(n+1) subspace of the rank-(2n+2) ambient space is disjoint from all distinct members. The group at the chosen base is finite.",
+          "reviewer": "site-review-tek0-5cCyxnbeRl3Hew0_6IjRgKxM4M0R4CB7GV79ak",
+          "scope": "This is Favacchio 5.16, also §8 Problem 8.7 first question. The geprofi question in the next sentence and broader field scope of the cited antecedent have separate source coordinates.",
+          "source_statement": "Conjecture 5.16 states that for every finite configuration of pairwise skew projective n-planes in complex projective (2n+1)-space with even n at least 2, its associated group is cyclic if it is finite."
+        },
+        "dependencies": "Target.lean imports Mathlib alone. The companion Solution.lean separately imports the pinned TrureTuring CentralProjectionWords module and transfers the group equality and finiteness before applying its theorem.",
+        "domains": "All ranks are over ℂ. The ambient vector dimension is 2n+2, the members have vector dimension n+1, and permutations act on one-dimensional subspaces of the chosen member.",
+        "evidence": {
+          "audit_sha256": "1556847b1223a66bf8c7279af183dfcdc5d31b07fa3ab09d4c7a83052c6a0e73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc7a0c9f4629348c33b9315e77ef91400ffff98b0a5da3d1253b987a487e5078"
+        },
+        "nonvacuity": "Take the two coordinate summands in ℂ^(n+1) ⊕ ℂ^(n+1). They projectivize to disjoint n-planes, each base has a finite trivial group, and this works for every admitted n.",
+        "preparer": "site-publication-c00e1bd07910a39309f926bd8152da7a407e6b49",
+        "reviewer": "site-review-tek0-5cCyxnbeRl3Hew0_6IjRgKxM4M0R4CB7GV79ak",
+        "source_sha256": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6",
+        "target_digest": "b8d70b89fad2feef19a2ded112595bad5d8e7c4bd5912b2c674f3373447e07d2"
+      },
       "source": {
         "authors": [
           "Giuseppe Favacchio"
@@ -34,7 +58,7 @@
         "revision": "c00e1bd07910a39309f926bd8152da7a407e6b49",
         "sha256": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b8d70b89fad2feef19a2ded112595bad5d8e7c4bd5912b2c674f3373447e07d2"
     }
   }
