@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admitted projective dimension is two. Dimension zero and all odd dimensions fail the stated dimension hypotheses.",
+      "clause": "complex-even-configurations",
+      "conclusion": "The domain quantifiers govern the eventual implication that a finite projection group on a chosen member is cyclic.",
+      "definitions": "A projective n-plane is the projectivization of an (n+1)-dimensional complex vector subspace of the ambient space.",
+      "dependencies": "The target uses Mathlib finite-dimensional modules and projectivization. The source sets the field and parity in §5.5.",
+      "hypotheses": "The complex field is fixed by Module ℂ, Finite ι encodes a finite family and the target requires both 2 ≤ n and Even n.",
+      "nonvacuity": "For each admitted n the two coordinate factors of the direct sum of two copies of ℂ^(n+1) give an admissible finite configuration.",
+      "quantifiers": "The target quantifies over every natural n, every finite index type and every indexed family in the stated complex ambient vector space.",
+      "scope_and_credit": "Favacchio states this precise complex even-dimensional case in Conjecture 5.16 and explicitly cites Favacchio–Kettinger Conjecture 3.19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the ambient vector rank is six and each plane has vector rank three. No disjointness condition is imposed on a member paired with itself.",
+      "clause": "dimensions-and-skewness",
+      "conclusion": "These hypotheses give complementary subspaces for any two distinct members. Their dimensions sum to the ambient rank and their intersection is zero.",
+      "definitions": "Projective dimension is one less than vector dimension. Disjoint subspaces intersect in the zero subspace, so their projectivizations have no common point.",
+      "dependencies": "The correspondence uses the dimension formula for a sum of subspaces. The fixed upstream file exposes this consequence as skewPlaneComplements.",
+      "hypotheses": "Module.finrank ℂ E = 2 * n + 2 and finrank n + 1 on every L i realize the written dimensions, with Pairwise Disjoint realizing skewness.",
+      "nonvacuity": "The coordinate factors U × {0} and {0} × U have the required ranks and zero intersection for each admitted dimension.",
+      "quantifiers": "The ambient dimension is a single equality, the plane dimension is required for every index, and pairwise disjointness ranges over all distinct indices.",
+      "scope_and_credit": "These are the vector-space equivalents of the dimensions and pairwise skewness in Favacchio’s hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A family with fewer than three members has no edges. The linear condition also holds at the zero vector, which contributes no projective point.",
+      "clause": "central-projection-incidence",
+      "conclusion": "For nonzero x its L j component is nonzero and its projective class is the unique point of L j in the span of x and L k.",
+      "definitions": "Decomposing x with respect to L j and L k gives its unique L j component. The difference between that component and x lies in L k, producing the stated incidence after projectivizing.",
+      "dependencies": "The incidence rule in §5.5 and the distinct-index convention in §4.1 agree with FavacchioProjectionWord.edge and favacchioProjectivize.",
+      "hypotheses": "Both the source and target complement the center by rank and skewness. The projection along the center therefore restricts to a linear equivalence.",
+      "nonvacuity": "For any admitted n, two coordinate factors and the graph of the identity give three distinct pairwise complementary planes and hence actual edges.",
+      "quantifiers": "Each edge uses a distinct source i, target j and center k. The linear lift is constrained for every vector of L i.",
+      "scope_and_credit": "The projection is the higher-dimensional perspective map described by Favacchio in §5.5 with the convention of §4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equiv.refl represents the empty word. Swapping an edge’s endpoints with the same center gives its inverse, and reverse order inverts a composite.",
+      "clause": "word-composition-and-identity",
+      "conclusion": "At equal endpoints, each such composite is a projective self-map of the chosen plane and contributes its induced permutation.",
+      "definitions": "The inductive constructors generate exactly the identity maps and finite composites of the central projective equivalences.",
+      "dependencies": "The constructors empty, edge and comp implement the groupoid construction in Definition 4.1, carried to n-planes in §5.5.",
+      "hypotheses": "The empty word is available at each plane, and a nonempty word uses only valid central-projection edges with matching endpoints.",
+      "nonvacuity": "At every existing base the empty word gives at least the identity. Configurations with three members also admit closed composites of an edge and its inverse.",
+      "quantifiers": "Words run between any pair of configuration members and composition requires the target of the first to equal the source of the second.",
+      "scope_and_credit": "Favacchio attributes the groupoid in Definition 4.1 to reference [8]. This encoding is of induced maps, with different words permitted to give the same map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a base in a one-plane or two-plane family the resulting group is trivial. For at least three planes a direct edge connects any two distinct bases and gives conjugate groups.",
+      "clause": "group-on-a-chosen-base",
+      "conclusion": "Subgroup.closure recovers exactly the group of induced projective permutations at the named base. In particular it introduces no further generators.",
+      "definitions": "The subgroup of permutations of the projectivization of L base is generated by the maps of closed words at that base.",
+      "dependencies": "The ambient Sym-type is Equiv.Perm on actual projective points. The native projectionWordGroup in the fixed upstream file has the closed words as its carrier.",
+      "hypotheses": "The edge swap gives inverse equivalences by the defining projection property. Thus the closed-word maps already contain identities, composites and inverses.",
+      "nonvacuity": "An admissible one-plane configuration has a base and produces the finite identity subgroup of permutations on a nonempty projective plane.",
+      "quantifiers": "The definition takes a base index in the same finite family and uses only words whose two endpoints both equal that index.",
+      "scope_and_credit": "Favacchio’s G for the configuration is the endomorphism group at a member, up to isomorphism across bases where projections connect them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group is included as cyclic, and an empty indexing family has no base at which the implication needs to be instantiated.",
+      "clause": "finite-implies-cyclic-at-every-base",
+      "conclusion": "The conclusion is IsCyclic of the same group under its finiteness premise, the affirmative direction of Favacchio’s conjecture.",
+      "definitions": "Finite is applied to the subgroup type of induced permutations and IsCyclic means that this group has a single generator.",
+      "dependencies": "The frozen proposition has only a Mathlib import. The cited Solution supplies the bridge to the fixed upstream theorem of the same scope.",
+      "hypotheses": "The implication assumes both a finite indexing family in its outer context and separately a finite group at the chosen base.",
+      "nonvacuity": "The coordinate-factor configuration gives an instance with a finite base group, so the finiteness premise is satisfiable in every admitted dimension.",
+      "quantifiers": "For every base, the finite-group premise and cyclicity conclusion concern exactly the same subgroup of permutations of that plane.",
+      "scope_and_credit": "§8 Problem 8.7 first asks to prove or disprove this conjecture. Its second question asks separately about finite collinearly complete sets and geprofi.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc7a0c9f4629348c33b9315e77ef91400ffff98b0a5da3d1253b987a487e5078",
+  "repository": "lean4human/L4H-20261210-090349-A2C3-Favacchio516EvenComplexPlaneProjectionCyclicity",
+  "reviewer_operation": "site-review-tek0-5cCyxnbeRl3Hew0_6IjRgKxM4M0R4CB7GV79ak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete assertion of Conjecture 5.16 is covered by the six clauses, including its complex field, even projective dimension at least two, finite pairwise skew configuration and finite-group implication. The projection and group definitions follow §5.5 and Definition 4.1. Problem 8.7 first asks for a decision of this same assertion, and its second sentence is an independent geprofi question. The README accounts for the source conditions and the Lean target quantifies over each configuration and every available base, with the group interpreted as induced projective permutations.",
+  "source_digest": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6",
+  "target_id": "proposition"
+}

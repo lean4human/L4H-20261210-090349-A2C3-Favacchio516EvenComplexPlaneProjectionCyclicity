@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be even and let $\\mathcal{L}=(L_i)_{i\\in I}$ be a finite configuration of pairwise disjoint projective $n$-planes in $\\mathbb{P}^{2n+1}_{\\mathbb{C}}$.",
+      "id": "complex-even-configurations",
+      "lean_fragment": "  ∀ (E : Type u) [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]\n    (ι : Type v) [Finite ι] (n : ℕ),\n    2 ≤ n → Even n →\n    ∀ (L : ι → Submodule ℂ E),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ambient vector space has dimension $2n+2$. The vector subspaces representing the finitely many planes have dimension $n+1$ and pairwise zero intersection.",
+      "id": "dimensions-and-skewness",
+      "lean_fragment": "      Module.finrank ℂ E = 2 * n + 2 →\n      (∀ i, Module.finrank ℂ (L i) = n + 1) →\n      Pairwise (fun i j => Disjoint (L i) (L j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For three distinct indices $i,j,k$, the central projection $L_i\\to L_j$ with center $L_k$ sends $x\\in L_i$ to the unique point of $L_j$ in the projective span $\\langle x,L_k\\rangle$.",
+      "id": "central-projection-incidence",
+      "lean_fragment": "  | edge {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)\n      (f : (L i) ≃ₗ[ℂ] (L j))\n      (hf : ∀ x : L i, (f x : E) - (x : E) ∈ L k) :\n      FavacchioProjectionWord L i j (favacchioProjectivize f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "obtained by composing central projections along words that start and finish at $L_b$, including the empty word.",
+      "id": "word-composition-and-identity",
+      "lean_fragment": "inductive FavacchioProjectionWord {E ι : Type*} [AddCommGroup E] [Module ℂ E]\n    (L : ι → Submodule ℂ E) :\n    (i j : ι) → ((ℙ ℂ (L i)) ≃ (ℙ ℂ (L j))) → Prop\n  | empty (i : ι) : FavacchioProjectionWord L i i (Equiv.refl _)\n  | edge {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)\n      (f : (L i) ≃ₗ[ℂ] (L j))\n      (hf : ∀ x : L i, (f x : E) - (x : E) ∈ L k) :\n      FavacchioProjectionWord L i j (favacchioProjectivize f)\n  | comp {i j k : ι} {p : (ℙ ℂ (L i)) ≃ (ℙ ℂ (L j))}\n      {q : (ℙ ℂ (L j)) ≃ (ℙ ℂ (L k))} :\n      FavacchioProjectionWord L i j p → FavacchioProjectionWord L j k q →\n        FavacchioProjectionWord L i k (p.trans q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any base plane $L_b$. Let $G_{\\mathcal L}$ be the group of projective permutations of $L_b$ obtained by composing central projections along words that start and finish at $L_b$, including the empty word.",
+      "id": "group-on-a-chosen-base",
+      "lean_fragment": "/-- The group of projective permutations obtained from closed projection words. -/\ndef favacchioProjectionGroup {E ι : Type*} [AddCommGroup E] [Module ℂ E]\n    (L : ι → Submodule ℂ E) (base : ι) : Subgroup (Equiv.Perm (ℙ ℂ (L base))) :=\n  Subgroup.closure {p | FavacchioProjectionWord L base base p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $G_{\\mathcal L}$ is finite, prove that it is cyclic.",
+      "id": "finite-implies-cyclic-at-every-base",
+      "lean_fragment": "      ∀ base : ι, Finite (favacchioProjectionGroup L base) →\n        IsCyclic (favacchioProjectionGroup L base)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c00e1bd07910a39309f926bd8152da7a407e6b49",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Conjecture 5.16 for every finite configuration of pairwise skew even-dimensional complex planes and any chosen member. Its separate citation proof identifies the closed-word group with the native upstream group and applies the fixed theorem.",
+      "credit": "Giuseppe Favacchio states Conjecture 5.16 and repeats it as the first part of Problem 8.7, citing earlier joint work with Jake Kettinger. TrureTuring provides the formal proof of the exact complex case at the pinned revision.",
+      "motivation": "Central projections between skew complex planes link the geometry of their configurations to the structure of the groups acting on individual planes. Section 5.5 uses a finite nontrivial cyclic group to construct geprofi sets from finite unions of general orbits.",
+      "statement": "Let $n\\ge 2$ be even and let $\\mathcal{L}=(L_i)_{i\\in I}$ be a finite configuration of pairwise disjoint projective $n$-planes in $\\mathbb{P}^{2n+1}_{\\mathbb{C}}$. For three distinct indices $i,j,k$, the central projection $L_i\\to L_j$ with center $L_k$ sends $x\\in L_i$ to the unique point of $L_j$ in the projective span $\\langle x,L_k\\rangle$.\n\nChoose any base plane $L_b$. Let $G_{\\mathcal L}$ be the group of projective permutations of $L_b$ obtained by composing central projections along words that start and finish at $L_b$, including the empty word. If $G_{\\mathcal L}$ is finite, prove that it is cyclic.",
+      "title": "Favacchio's Conjecture 5.16 on finite projection groups of even-dimensional complex planes"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化猜想 5.16，涵盖任意有限的两两斜交复射影偶维平面配置和任意基平面。独立的引用证明将闭词群与上游的闭词群识别，再调用固定版本的定理。",
+      "credit": "Giuseppe Favacchio 在猜想 5.16 陈述此命题，并在问题 8.7 第一问重提，同时引述与 Jake Kettinger 的早期合著。TrureTuring 的固定声明给出此复数情形的完整形式化证明。",
+      "motivation": "斜交复射影平面之间的中心投影，把配置的几何与作用在单个平面上的群结构联系起来。论文第 5.5 节在群有限、非平凡且循环时，由有限个一般轨道的并构造 geprofi 集。",
+      "statement": "设 $n\\ge 2$ 为偶数，$\\mathcal{L}=(L_i)_{i\\in I}$ 是 $\\mathbb{P}^{2n+1}_{\\mathbb{C}}$ 中由两两不相交的射影 $n$ 维平面组成的有限配置。对三个互异的指标 $i,j,k$，以 $L_k$ 为中心从 $L_i$ 到 $L_j$ 的中心投影将 $x\\in L_i$ 映到射影张成空间 $\\langle x,L_k\\rangle$ 与 $L_j$ 的唯一交点。\n\n任选基平面 $L_b$。令 $G_{\\mathcal L}$ 为从 $L_b$ 出发并回到 $L_b$ 的中心投影复合在 $L_b$ 上诱导的射影置换群，空词给出恒等置换。若 $G_{\\mathcal L}$ 有限，证明它是循环群。",
+      "title": "Favacchio 猜想 5.16：复数域上偶维斜交平面的有限中心投影群的循环性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090349-A2C3-Favacchio516EvenComplexPlaneProjectionCyclicity",
+  "review_scope": {
+    "boundary_cases": "Dimension two is allowed. The empty family has no base. In one-plane and two-plane configurations a base has the trivial group, since edges require three distinct indices. In larger configurations an edge induces conjugation between base groups.",
+    "correspondence": {
+      "conclusion": "The group of projective permutations obtained from closed words at the chosen base is cyclic under the given finiteness hypothesis.",
+      "correspondence": "Projectivizing each submodule recovers the written planes. Pairwise complementarity makes the linear difference-in-center condition equivalent to the unique projective intersection. Closed maps already form a subgroup, yielding exactly the specified group.",
+      "definitions": "The projection sends a point to the unique intersection of its join with the center and the target plane. The group consists of the maps of closed words of such projections on a chosen member.",
+      "hypotheses": "The field is ℂ, n is even and at least two, the index type is finite, and each rank-(n+1) subspace of the rank-(2n+2) ambient space is disjoint from all distinct members. The group at the chosen base is finite.",
+      "reviewer": "site-review-tek0-5cCyxnbeRl3Hew0_6IjRgKxM4M0R4CB7GV79ak",
+      "scope": "This is Favacchio 5.16, also §8 Problem 8.7 first question. The geprofi question in the next sentence and broader field scope of the cited antecedent have separate source coordinates.",
+      "source_statement": "Conjecture 5.16 states that for every finite configuration of pairwise skew projective n-planes in complex projective (2n+1)-space with even n at least 2, its associated group is cyclic if it is finite."
+    },
+    "dependencies": "Target.lean imports Mathlib alone. The companion Solution.lean separately imports the pinned TrureTuring CentralProjectionWords module and transfers the group equality and finiteness before applying its theorem.",
+    "domains": "All ranks are over ℂ. The ambient vector dimension is 2n+2, the members have vector dimension n+1, and permutations act on one-dimensional subspaces of the chosen member.",
+    "nonvacuity": "Take the two coordinate summands in ℂ^(n+1) ⊕ ℂ^(n+1). They projectivize to disjoint n-planes, each base has a finite trivial group, and this works for every admitted n.",
+    "preparer": "site-publication-c00e1bd07910a39309f926bd8152da7a407e6b49",
+    "reviewer": "site-review-tek0-5cCyxnbeRl3Hew0_6IjRgKxM4M0R4CB7GV79ak",
+    "source_sha256": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6",
+    "target_digest": "b8d70b89fad2feef19a2ded112595bad5d8e7c4bd5912b2c674f3373447e07d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giuseppe Favacchio"
+    ],
+    "locator": "arXiv:2612.14960v1, §5.5, Conjecture 5.16 and §8, Problem 8.7, first question.",
+    "path": "README.md",
+    "prior_credit": "Giuseppe Favacchio states the complex even-dimensional case in Conjecture 5.16 and credits earlier joint work with Jake Kettinger, Conjecture 3.19 of arXiv:2607.11259v1. TrureTuring supplies a formal proof of the precise complex case at commit 76d1f264787e2e77f8e41874d41b5ceb1bae65eb, in SkewPlaneProjections.finite_projectionWordGroup_isCyclic. The proof covers every base of the finite configuration.",
+    "revision": "c00e1bd07910a39309f926bd8152da7a407e6b49",
+    "sha256": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6"
+  },
+  "source_digest": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6",
+  "sources": {
+    "README.md": {
+      "sha256": "2aa08518a8b1529a361c8bab814853e5b0681e713613a06b8b6f39c7cd1583f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped LinearAlgebra.Projectivization\n\nnoncomputable def favacchioProjectivize {V W : Type*} [AddCommGroup V] [Module ℂ V]\n    [AddCommGroup W] [Module ℂ W] (f : V ≃ₗ[ℂ] W) : (ℙ ℂ V) ≃ (ℙ ℂ W) where\n  toFun := Projectivization.map f.toLinearMap f.injective\n  invFun := Projectivization.map f.symm.toLinearMap f.symm.injective\n  left_inv := by\n    intro p\n    induction p using Projectivization.ind with\n    | h v hv => simp only [Projectivization.map_mk, LinearEquiv.coe_coe, f.symm_apply_apply]\n  right_inv := by\n    intro p\n    induction p using Projectivization.ind with\n    | h v hv => simp only [Projectivization.map_mk, LinearEquiv.coe_coe, f.apply_symm_apply]\n\n/-- An edge projects from one plane to another along a third plane. Its linear lift\ntakes each vector to a vector that differs from it by an element of the center. -/\ninductive FavacchioProjectionWord {E ι : Type*} [AddCommGroup E] [Module ℂ E]\n    (L : ι → Submodule ℂ E) :\n    (i j : ι) → ((ℙ ℂ (L i)) ≃ (ℙ ℂ (L j))) → Prop\n  | empty (i : ι) : FavacchioProjectionWord L i i (Equiv.refl _)\n  | edge {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)\n      (f : (L i) ≃ₗ[ℂ] (L j))\n      (hf : ∀ x : L i, (f x : E) - (x : E) ∈ L k) :\n      FavacchioProjectionWord L i j (favacchioProjectivize f)\n  | comp {i j k : ι} {p : (ℙ ℂ (L i)) ≃ (ℙ ℂ (L j))}\n      {q : (ℙ ℂ (L j)) ≃ (ℙ ℂ (L k))} :\n      FavacchioProjectionWord L i j p → FavacchioProjectionWord L j k q →\n        FavacchioProjectionWord L i k (p.trans q)\n\n/-- The group of projective permutations obtained from closed projection words. -/\ndef favacchioProjectionGroup {E ι : Type*} [AddCommGroup E] [Module ℂ E]\n    (L : ι → Submodule ℂ E) (base : ι) : Subgroup (Equiv.Perm (ℙ ℂ (L base))) :=\n  Subgroup.closure {p | FavacchioProjectionWord L base base p}\n\nuniverse u v\n\n/-- Favacchio Conjecture 5.16 over the complex numbers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type u) [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]\n    (ι : Type v) [Finite ι] (n : ℕ),\n    2 ≤ n → Even n →\n    ∀ (L : ι → Submodule ℂ E),\n      Module.finrank ℂ E = 2 * n + 2 →\n      (∀ i, Module.finrank ℂ (L i) = n + 1) →\n      Pairwise (fun i j => Disjoint (L i) (L j)) →\n      ∀ base : ι, Finite (favacchioProjectionGroup L base) →\n        IsCyclic (favacchioProjectionGroup L base)\n",
+    "state": "preparing",
+    "target_digest": "b8d70b89fad2feef19a2ded112595bad5d8e7c4bd5912b2c674f3373447e07d2"
+  },
+  "target_id": "proposition"
+}
