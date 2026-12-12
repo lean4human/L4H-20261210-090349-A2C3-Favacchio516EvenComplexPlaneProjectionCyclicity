@@ -40,14 +40,15 @@ private theorem favacchioProjectionGroup_eq_native {E ι : Type*}
     [AddCommGroup E] [Module ℂ E] (L : ι → Submodule ℂ E)
     (hc : ∀ i j, i ≠ j → IsCompl (L i) (L j)) (base : ι) :
     favacchioProjectionGroup L base = projectionWordGroup L hc base := by
+  have hwords :
+      {p | FavacchioProjectionWord L base base p} =
+        (projectionWordGroup L hc base : Set (Equiv.Perm (ℙ ℂ (L base)))) := by
+    apply Set.ext
+    intro p
+    change FavacchioProjectionWord L base base p ↔ ProjectionWord L hc base base p
+    exact favacchioProjectionWord_iff_native L hc
   unfold favacchioProjectionGroup
-  apply le_antisymm
-  · apply Subgroup.closure_le.mpr
-    intro p hp
-    exact (favacchioProjectionWord_iff_native L hc).mp hp
-  · intro p hp
-    apply Subgroup.subset_closure
-    exact (favacchioProjectionWord_iff_native L hc).mpr hp
+  rw [hwords, Subgroup.closure_eq]
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro E _ _ _ ι _ n hn heven L hE hL hskew base hfin
